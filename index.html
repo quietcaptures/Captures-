@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e8">
+  <title>Quiet Captures | Request a Booking</title>
+  <meta name="description" content="Request a photography session with Quiet Captures.">
+  <style>
+    :root {
+      --cream:#f5f0e8; --paper:#fffdf9; --sand:#e7ddcf; --taupe:#b9a895;
+      --brown:#594638; --deep:#35291f; --muted:#796b5e; --line:#ded3c5;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; color:var(--deep); background:var(--cream);
+      font-family: "Helvetica Neue", Arial, sans-serif; line-height:1.55;
+    }
+    .topline { height:7px; background:var(--brown); }
+    header { padding:32px 22px 20px; text-align:center; }
+    .brand {
+      margin:0; font-family: Georgia, "Times New Roman", serif; font-size:clamp(2.25rem,7vw,4.2rem);
+      font-weight:400; letter-spacing:.045em; line-height:1.08;
+    }
+    .tagline {
+      margin:12px 0 0; color:var(--muted); text-transform:uppercase;
+      letter-spacing:.23em; font-size:.67rem;
+    }
+    .intro { max-width:610px; margin:24px auto 0; padding:0 18px; color:var(--muted); font-size:.98rem; }
+    main { width:min(760px, calc(100% - 30px)); margin:24px auto 64px; }
+    .panel {
+      background:var(--paper); border:1px solid var(--line); padding:clamp(23px,5vw,48px);
+      box-shadow:0 16px 45px rgba(67,49,34,.06);
+    }
+    .eyebrow { color:var(--taupe); font-size:.68rem; text-transform:uppercase; letter-spacing:.2em; font-weight:700; }
+    h2 { font:400 clamp(1.8rem,5vw,2.5rem)/1.2 Georgia,serif; margin:8px 0 10px; }
+    .sub { margin:0 0 28px; color:var(--muted); font-size:.91rem; }
+    form { display:grid; grid-template-columns:1fr 1fr; gap:19px 16px; }
+    .field { display:flex; flex-direction:column; gap:7px; min-width:0; }
+    .wide { grid-column:1/-1; }
+    label { font-size:.75rem; text-transform:uppercase; letter-spacing:.12em; color:var(--brown); font-weight:700; }
+    input, select {
+      width:100%; min-height:49px; border:1px solid var(--line); border-radius:0;
+      padding:12px 13px; background:#fffefa; color:var(--deep); font:inherit; outline:none;
+    }
+    input:focus, select:focus { border-color:var(--brown); box-shadow:0 0 0 2px rgba(89,70,56,.1); }
+    input::placeholder { color:#aa9d90; }
+    .hint { color:var(--muted); font-size:.76rem; margin-top:-2px; }
+    button {
+      grid-column:1/-1; min-height:54px; border:1px solid var(--brown); background:var(--brown);
+      color:#fffdf9; text-transform:uppercase; letter-spacing:.16em; font-size:.74rem;
+      font-weight:700; cursor:pointer; transition:background .2s, color .2s;
+    }
+    button:hover { background:var(--deep); }
+    button:disabled { opacity:.65; cursor:wait; }
+    .notice { grid-column:1/-1; min-height:22px; font-size:.88rem; color:var(--muted); }
+    .notice.error { color:#9a3d32; } .notice.success { color:#496b4b; }
+    .fineprint { grid-column:1/-1; color:var(--muted); font-size:.75rem; text-align:center; margin:-5px 0 0; }
+    .bottom { text-align:center; padding:24px 15px 36px; color:var(--muted); font:italic 1.05rem Georgia,serif; }
+    footer { text-align:center; padding:0 15px 35px; color:#9b8d7e; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; }
+    @media(max-width:560px) {
+      form { grid-template-columns:1fr; }
+      .wide, button, .notice, .fineprint { grid-column:1; }
+      header { padding-top:26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <h1 class="brand">Quiet Captures</h1>
+    <p class="tagline">A moment, thoughtfully captured</p>
+    <p class="intro">Thank you for considering Quiet Captures. Share a few details below to request your session. I’ll reach out to confirm availability and discuss the details.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="eyebrow">Let’s plan your session</div>
+      <h2>Booking Request</h2>
+      <p class="sub">Please submit one request per session. Your date and time are preferences until confirmed.</p>
+
+      <form id="bookingForm">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" placeholder="Full name" required maxlength="100">
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" required maxlength="25">
+        </div>
+        <div class="field">
+          <label for="date">Preferred date</label>
+          <input id="date" name="date" type="date" required>
+          <span class="hint">Saturday and Sunday appointments only.</span>
+        </div>
+        <div class="field">
+          <label for="time">Preferred time</label>
+          <select id="time" name="time" required>
+            <option value="">Choose a preferred time</option>
+            <option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option>
+            <option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option>
+            <option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option>
+            <option>5:00 PM</option><option>6:00 PM</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="session">Session type</label>
+          <select id="session" name="session" required>
+            <option value="">Choose your session</option>
+            <option>Individual Portraits</option>
+            <option>Graduation Photos</option>
+            <option>Engagement Photos</option>
+            <option>Business Photos</option>
+            <option>Family Photos</option>
+            <option>Holiday Photos</option>
+            <option>Branding Photos</option>
+            <option>Birthday Photos</option>
+            <option>Senior Portraits</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="package">Photography package</label>
+          <select id="package" name="package" required>
+            <option value="">Choose your package</option>
+            <option value="Mini — $65">Mini — $65</option>
+            <option value="Standard — $85">Standard — $85</option>
+            <option value="Signature — $130">Signature — $130</option>
+          </select>
+        </div>
+        <p class="fineprint">Submitting this form sends a booking request only. Your session is not reserved until Quiet Captures contacts you and confirms the date and time.</p>
+        <div id="formNotice" class="notice" role="status" aria-live="polite"></div>
+        <button id="submitButton" type="submit">Send booking request</button>
+      </form>
+    </section>
+    <div class="bottom">Thank you for choosing Quiet Captures.</div>
+  </main>
+  <footer>Quiet Captures · Photography</footer>
+
+  <script>
+    const form = document.getElementById('bookingForm');
+    const dateInput = document.getElementById('date');
+    const notice = document.getElementById('formNotice');
+    const submitButton = document.getElementById('submitButton');
+
+    function localDateString(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+    dateInput.min = localDateString(new Date());
+    dateInput.addEventListener('input', () => {
+      if (!dateInput.value) return;
+      const day = new Date(dateInput.value + 'T12:00:00').getDay();
+      if (day !== 0 && day !== 6) {
+        dateInput.setCustomValidity('Please choose a Saturday or Sunday.');
+      } else {
+        dateInput.setCustomValidity('');
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      notice.className = 'notice';
+      notice.textContent = '';
+      if (!form.reportValidity()) return;
+
+      const chosenDay = new Date(dateInput.value + 'T12:00:00').getDay();
+      if (chosenDay !== 0 && chosenDay !== 6) {
+        dateInput.setCustomValidity('Please choose a Saturday or Sunday.');
+        dateInput.reportValidity();
+        return;
+      }
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending request…';
+      try {
+        const response = await fetch('/api/booking', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Unable to send your request right now.');
+        notice.className = 'notice success';
+        notice.textContent = 'Your request has been sent. Quiet Captures will contact you to confirm availability.';
+        form.reset();
+        dateInput.min = localDateString(new Date());
+      } catch (error) {
+        notice.className = 'notice error';
+        notice.textContent = error.message.includes('Failed to fetch')
+          ? 'The booking form is not connected to its secure notification service yet. Please try again later.'
+          : error.message;
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send booking request';
+      }
+    });
+  </script>
+</body>
+</html>
